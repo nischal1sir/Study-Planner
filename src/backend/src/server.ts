@@ -9,14 +9,14 @@ const startServer = async () => {
 
     const server = app.listen(config.port, () => {
       console.log(`==================================================`);
-      console.log(`🚀 Server running in [${config.nodeEnv}] mode`);
-      console.log(`📡 URL: http://localhost:${config.port}`);
-      console.log(`🏥 Health Check: http://localhost:${config.port}/api/health`);
+      console.log(` Server running in [${config.nodeEnv}] mode`);
+      console.log(` URL: http://localhost:${config.port}`);
+      console.log(` Health Check: http://localhost:${config.port}/api/health`);
       console.log(`==================================================`);
     });
 
     const shutdown = async (signal: string) => {
-      console.log(`\n🛑 Received ${signal}. Shutting down server gracefully...`);
+      console.log(`\n Received ${signal}. Shutting down server gracefully...`);
       server.close(() => {
         console.log('💤 HTTP Server closed.');
         process.exit(0);
@@ -26,7 +26,7 @@ const startServer = async () => {
     process.on('SIGTERM', () => shutdown('SIGTERM'));
     process.on('SIGINT', () => shutdown('SIGINT'));
   } catch (error) {
-    console.error('❌ Server startup error:', error);
+    console.error(' Server startup error:', error);
     process.exit(1);
   }
 };
