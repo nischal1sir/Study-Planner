@@ -8,11 +8,10 @@ const startServer = async () => {
     await connectDB();
 
     const server = app.listen(config.port, () => {
-      console.log(`==================================================`);
+     
       console.log(` Server running in [${config.nodeEnv}] mode`);
       console.log(` URL: http://localhost:${config.port}`);
       console.log(` Health Check: http://localhost:${config.port}/api/health`);
-      console.log(`==================================================`);
     });
 
     const shutdown = async (signal: string) => {

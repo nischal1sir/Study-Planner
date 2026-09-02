@@ -1,0 +1,42 @@
+# Node dependencies
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Flutter / Dart
+.dart_tool/
+.fvm/
+.idea/
+.vscode/
+.packages
+.pub-cache/
+.pub/
+build/
+flutter_*.png
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Pods/
+android/app/debug
+android/app/profile
+android/app/release
+
+# Logs & temp
+logs/
+*.log
+/tmp/
+
+# OS specific
+.DS_Store
+Thumbs.db
