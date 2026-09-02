@@ -47,7 +47,27 @@ app.get('/api/health', (req: Request, res: Response) => {
   });
 });
 
-// Placeholders for routes (will be mounted in Phase 3)
+import authRoutes from './routes/authRoutes.js';
+import subjectRoutes from './routes/subjectRoutes.js';
+import assignmentRoutes from './routes/assignmentRoutes.js';
+import examRoutes from './routes/examRoutes.js';
+import studySessionRoutes from './routes/studySessionRoutes.js';
+import taskRoutes from './routes/taskRoutes.js';
+import noteRoutes from './routes/noteRoutes.js';
+import goalRoutes from './routes/goalRoutes.js';
+import scheduleRoutes from './routes/scheduleRoutes.js';
+
+// Route Modules
+app.use('/api/auth', authRoutes);
+app.use('/api/subjects', subjectRoutes);
+app.use('/api/assignments', assignmentRoutes);
+app.use('/api/exams', examRoutes);
+app.use('/api/study-sessions', studySessionRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/notes', noteRoutes);
+app.use('/api/goals', goalRoutes);
+app.use('/api/study-schedules', scheduleRoutes);
+
 app.get('/api', (req: Request, res: Response) => {
   sendSuccess(res, 'Welcome to Student Study Planner REST API v1.0');
 });
