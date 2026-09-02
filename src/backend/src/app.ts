@@ -47,7 +47,11 @@ app.get('/api/health', (req: Request, res: Response) => {
   });
 });
 
-// Placeholders for routes (will be mounted in Phase 3)
+import authRoutes from './routes/authRoutes.js';
+
+// Route Modules
+app.use('/api/auth', authRoutes);
+
 app.get('/api', (req: Request, res: Response) => {
   sendSuccess(res, 'Welcome to Student Study Planner REST API v1.0');
 });
