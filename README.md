@@ -36,9 +36,9 @@ npm run dev
 
 The backend server will run at `http://localhost:5000`.
 
-### Mobile Setup
+### Frontend Setup
 ```bash
-cd mobile
+cd frontend
 flutter pub get
 flutter run
 ```

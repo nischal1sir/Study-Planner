@@ -2,7 +2,6 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import path from 'path';
 import { config } from './config/env.js';
 import { errorHandler } from './middleware/error.js';
 import { sendSuccess } from './utils/apiResponse.js';
@@ -33,10 +32,6 @@ app.use('/api', limiter);
 // Body Parsers
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
-
-// Serve static frontend files (Web Companion / API Tester)
-const publicPath = path.join(process.cwd(), 'public');
-app.use(express.static(publicPath));
 
 // Health Check Endpoint
 app.get('/api/health', (req: Request, res: Response) => {
