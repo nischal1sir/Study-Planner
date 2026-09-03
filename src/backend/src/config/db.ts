@@ -11,30 +11,30 @@ export const connectDB = async (): Promise<typeof mongoose> => {
     try {
       mongoMemoryServer = await MongoMemoryServer.create();
       uri = mongoMemoryServer.getUri();
-      console.log('⚡ Using In-Memory MongoDB Server for instant local execution');
+      console.log(' Using In-Memory MongoDB Server for instant local execution');
     } catch (err) {
-      console.warn('⚠️ Could not start In-Memory Mongo, falling back to standard URI:', err);
+      console.warn(' Could not start In-Memory Mongo, falling back to standard URI:', err);
     }
   }
 
   try {
     mongoose.set('strictQuery', true);
     const conn = await mongoose.connect(uri);
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+    console.log(` MongoDB Connected: ${conn.connection.host}`);
     return conn;
   } catch (error) {
-    console.error('❌ MongoDB Connection Error:', error);
+    console.error(' MongoDB Connection Error:', error);
     // If standard URI failed, try memory server as emergency fallback
     if (!mongoMemoryServer && !config.useMemoryDb) {
-      console.log('🔄 Attempting fallback to In-Memory MongoDB Server...');
+      console.log(' Attempting fallback to In-Memory MongoDB Server...');
       try {
         mongoMemoryServer = await MongoMemoryServer.create();
         const fallbackUri = mongoMemoryServer.getUri();
         const conn = await mongoose.connect(fallbackUri);
-        console.log(`✅ Fallback MongoDB Connected: ${conn.connection.host}`);
+        console.log(` Fallback MongoDB Connected: ${conn.connection.host}`);
         return conn;
       } catch (fallbackErr) {
-        console.error('❌ Fallback MongoDB Connection failed:', fallbackErr);
+        console.error(' Fallback MongoDB Connection failed:', fallbackErr);
         process.exit(1);
       }
     }
