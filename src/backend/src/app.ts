@@ -55,6 +55,7 @@ import studySessionRoutes from './routes/studySessionRoutes.js';
 import taskRoutes from './routes/taskRoutes.js';
 import noteRoutes from './routes/noteRoutes.js';
 import goalRoutes from './routes/goalRoutes.js';
+import scheduleRoutes from './routes/scheduleRoutes.js';
 
 // Route Modules
 app.use('/api/auth', authRoutes);
@@ -65,6 +66,7 @@ app.use('/api/study-sessions', studySessionRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/goals', goalRoutes);
+app.use('/api/study-schedules', scheduleRoutes);
 
 app.get('/api', (req: Request, res: Response) => {
   sendSuccess(res, 'Welcome to Student Study Planner REST API v1.0');
