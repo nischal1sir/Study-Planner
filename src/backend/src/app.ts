@@ -50,11 +50,13 @@ app.get('/api/health', (req: Request, res: Response) => {
 import authRoutes from './routes/authRoutes.js';
 import subjectRoutes from './routes/subjectRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
+import examRoutes from './routes/examRoutes.js';
 
 // Route Modules
 app.use('/api/auth', authRoutes);
 app.use('/api/subjects', subjectRoutes);
 app.use('/api/assignments', assignmentRoutes);
+app.use('/api/exams', examRoutes);
 
 app.get('/api', (req: Request, res: Response) => {
   sendSuccess(res, 'Welcome to Student Study Planner REST API v1.0');
